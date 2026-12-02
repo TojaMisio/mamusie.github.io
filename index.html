@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeria Modeli AI | Premium</title>
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #fcfcfc 0%, #e2e8f0 100%);
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --text-main: #2d3436;
+            --text-muted: #636e72;
+            --accent: #b2bec3;
+            --shadow: 0 15px 35px rgba(0,0,0,0.05);
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            text-align: center;
+            padding: 100px 20px;
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--accent);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 3rem;
+            letter-spacing: -2px;
+            background: linear-gradient(to right, #2d3436, #636e72);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 60px auto;
+            padding: 0 20px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 50px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(5px);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255,255,255,0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: scale(1.03);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        .card img {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 30px;
+        }
+
+        .card-content h3 {
+            margin: 0;
+            font-size: 1.6rem;
+        }
+
+        .card-content .meta {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+
+        /* STYL MODALA */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.8);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-content {
+            background: white;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            border-radius: 25px;
+            padding: 40px;
+            position: relative;
+            overflow-y: auto;
+            animation: zoomIn 0.3s ease;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.9); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px; right: 20px;
+            font-size: 2rem;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .modal-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .modal-gallery img {
+            width: 100%;
+            border-radius: 10px;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>AI Model Gallery</h1>
+        <p>Ekskluzywne portfolio cyfrowych postaci</p>
+    </header>
+
+    <div class="container">
+        <div class="gallery" id="gallery">
+            <!-- Karty będą generowane przez JavaScript -->
+        </div>
+    </div>
+
+    <!-- Struktura Modala -->
+    <div id="modelModal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            <div id="modalBody">
+                <!-- Treść modala zostanie wstawiona przez JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // TUTAJ DODAJESZ SWOJE DANE
+        const modelData = [
+            {
+                id: 1,
+                name: "Elena",
+                age: 24,
+                mainImg: "https://via.placeholder.com/400x600?text=Elena",
+                extraImgs: [
+                    "https://via.placeholder.com/300x400?text=Elena+1",
+                    "https://via.placeholder.com/300x400?text=Elena+2",
+                    "https://via.placeholder.com/300x400?text=Elena+3"
+                ],
+                description: "Elena to model o klasycznym wyglądzie, często pojawiający się w sesjach modowych typu high-fashion. Jej cechą charakterystyczną jest głębokie spojrzenie i naturalna elegancja. W projektach AI często występuje w sceneriach minimalistycznych i miejskich."
+            },
+            {
+                id: 2,
+                name: "Sophia",
+                age: 22,
+                mainImg: "https://via.placeholder.com/400x600?text=Sophia",
+                extraImgs: [
+                    "https://via.placeholder.com/300x400?text=Sophia+1",
+                    "https://via.placeholder.com/300x400?text=Sophia+2"
+                ],
+                description: "Sophia charakteryzuje się stylem urban-tech. Idealnie pasuje do projektów futurystycznych. Jej wizerunek łączy surowość technologii z delikatnością ludzkich rysów."
+            },
+            {
+                id: 3,
+                name: "Maya",
+                age: 26,
+                mainImg: "https://via.placeholder.com/400x600?text=Maya",
+                extraImgs: [
+                    "https://via.placeholder.com/300x400?text=Maya+1",
+                    "https://via.placeholder.com/300x400?text=Maya+2",
+                    "https://via.placeholder.com/300x400?text=Maya+3",
+                    "https://via.placeholder.com/300x400?text=Maya+4"
+                ],
+                description: "Maya to model o naturalnym, 'dzikim' wyglądzie, często wykorzystywany w kampaniach outdoorowych. Jej styl to powrót do natury i autentyczności."
+            }
+        ];
+
+        const galleryEl = document.getElementById('gallery');
+        const modal = document.getElementById('modelModal');
+        const modalBody = document.getElementById('modalBody');
+
+        // Generowanie kart
+        modelData.forEach(model => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <img src="${model.mainImg}" alt="${model.name}">
+                <div class="card-content">
+                    <h3>${model.name}</h3>
+                    <div class="meta">Wiek: ${model.age} lata</div>
+                    <p>Kliknij, aby zobaczyć galerię i pełny opis.</p>
+                </div>
+            `;
+            card.onclick = () => openModal(model);
+            galleryEl.appendChild(card);
+        });
+
+        function openModal(model) {
+            let imgsHtml = model.extraImgs.map(img => `<img src="${img}" alt="Extra">`).join('');
+            modalBody.innerHTML = `
+                <h2>${model.name}</h2>
+                <p><strong>Wiek: ${model.age} lat</strong></p>
+                <div class="modal-gallery">
+                    ${imgsHtml}
+                </div>
+                <p class="description">${model.description}</p>
+            `;
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            modal.style.display = 'none';
+        }
+
+        // Zamknięcie modala po kliknięciu poza nim
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+</body>
+</html>
